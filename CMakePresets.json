@@ -1,0 +1,82 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${fileDir}/build/${presetName}",
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen"
+      }
+    },
+    {
+      "name": "deps",
+      "displayName": "Dependencies for Linux",
+      "inherits": "base",
+      "cacheVariables": {
+        "PEERTYPE_BUILD_DEPENDENCIES": "ON",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INSTALL_PREFIX": "${fileDir}/build/prefix-linux"
+      }
+    },
+    {
+      "name": "linux",
+      "displayName": "Linux app and tests",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "${fileDir}/build/prefix-linux;$env{HOME}/Qt/6.11.2/gcc_64;$env{HOME}/Qt/6.11.2/gcc_arm64"
+      }
+    },
+    {
+      "name": "dev",
+      "displayName": "Linux debug build with tests",
+      "inherits": "linux",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "deps", "configurePreset": "deps" },
+    { "name": "linux", "configurePreset": "linux" },
+    { "name": "dev", "configurePreset": "dev" }
+  ],
+  "testPresets": [
+    {
+      "name": "linux",
+      "configurePreset": "linux",
+      "output": { "outputOnFailure": true },
+      "environment": { "QT_QPA_PLATFORM": "offscreen" }
+    },
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "output": { "outputOnFailure": true },
+      "environment": { "QT_QPA_PLATFORM": "offscreen" }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "deps",
+      "steps": [
+        { "type": "configure", "name": "deps" },
+        { "type": "build", "name": "deps" }
+      ]
+    },
+    {
+      "name": "linux",
+      "steps": [
+        { "type": "configure", "name": "linux" },
+        { "type": "build", "name": "linux" },
+        { "type": "test", "name": "linux" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- PeerType: a sheet of paper on the desk, two people's cursors in its text. -->
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="#ECEAE4"/>
+  <path d="M68 40h88l40 40v136a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z" fill="#FFFFFF" stroke="#1C1B19" stroke-opacity="0.18" stroke-width="3"/>
+  <path d="M156 40v32a8 8 0 0 0 8 8h32" fill="none" stroke="#1C1B19" stroke-opacity="0.18" stroke-width="3"/>
+  <path d="M84 84h52M110 84v52" stroke="#1C1B19" stroke-width="12" stroke-linecap="round"/>
+  <rect x="84" y="156" width="88" height="9" rx="4.5" fill="#1C1B19" fill-opacity="0.22"/>
+  <rect x="84" y="180" width="64" height="9" rx="4.5" fill="#1C1B19" fill-opacity="0.22"/>
+  <rect x="146" y="98" width="7" height="40" rx="3.5" fill="#2F5BEA"/>
+  <rect x="154" y="174" width="7" height="22" rx="3.5" fill="#D85A30"/>
+</svg>

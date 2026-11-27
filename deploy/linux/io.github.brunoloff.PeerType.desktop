@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PeerType
+GenericName=Collaborative Typst editor
+Comment=Write Typst documents together, peer to peer
+Exec=peertype %f
+Icon=io.github.brunoloff.PeerType
+Terminal=false
+Categories=Office;WordProcessor;TextEditor;
+Keywords=typst;editor;collaboration;latex;writing;
+StartupWMClass=PeerType
