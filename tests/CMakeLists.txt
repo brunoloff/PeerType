@@ -30,6 +30,8 @@ gtest_discover_tests(peertype_project_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATF
 find_library(PEERTYPE_OPENDHT_LIBRARY NAMES opendht REQUIRED)
 find_path(PEERTYPE_MSGPACK_INCLUDE_DIR msgpack.hpp REQUIRED)
 add_executable(peertype_session_tests session_test.cpp)
+# msgpack (header-only) without Boost, which it otherwise needs for its byte-order checks.
+target_compile_definitions(peertype_session_tests PRIVATE MSGPACK_NO_BOOST)
 target_include_directories(peertype_session_tests SYSTEM PRIVATE "${SODIUM_INCLUDE_DIR}"
     "${PEERTYPE_MSGPACK_INCLUDE_DIR}")
 target_link_libraries(peertype_session_tests PRIVATE peertype_session Qt6::Test GTest::gtest
