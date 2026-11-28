@@ -53,7 +53,13 @@ target_compile_options(peertype_text_tests PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:${peertype_warning_flags}>)
 gtest_discover_tests(peertype_text_tests)
 
-add_executable(peertype_ui_tests page_images_test.cpp page_carets_test.cpp typst_highlighter_test.cpp)
+add_executable(peertype_update_tests release_test.cpp)
+target_link_libraries(peertype_update_tests PRIVATE peertype_update GTest::gtest_main)
+target_compile_options(peertype_update_tests PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:${peertype_warning_flags}>)
+gtest_discover_tests(peertype_update_tests)
+
+add_executable(peertype_ui_tests page_images_test.cpp page_carets_test.cpp typst_highlighter_test.cpp updater_test.cpp)
 target_link_libraries(peertype_ui_tests PRIVATE peertype_ui Qt6::Test GTest::gtest)
 target_compile_options(peertype_ui_tests PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:${peertype_warning_flags}>)

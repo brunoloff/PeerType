@@ -76,6 +76,7 @@ Files are in `tests/app/` unless another folder is named. Engine files are in `e
 | PR-19 | `tst_project` test_export_pdf |
 | PR-20 | Manual: File → Quit saves (and pushes if set, see CM-10) and the app exits |
 | PR-23 | `tst_project` test_ctrl_enter_compiles_an_unused_file, engine `a_compile_lists_the_files_it_used` |
+| ST-09, ST-10 | `release_test` Release.* (versions, release parsing, checksums, names, launchers), `updater_test` UpdaterTest.* (install end to end from file URLs, damaged download, same version, non-AppImage); manual: Restart now starts the new AppImage |
 | PR-21, PR-22 | `file_tree_test` FileTree.EmptyFoldersShowWithTheirParents, `tst_project` test_new_folder_and_a_file_in_it, test_file_tree_folds_folders; manual: a folder's row buttons (hover) and right-click menu |
 
 ### 2. Source editor

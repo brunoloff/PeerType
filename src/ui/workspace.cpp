@@ -41,6 +41,9 @@ Workspace::Workspace(const QString &dataFolder, const session::DeviceKeys &keys,
     scribe_ = std::make_unique<session::Scribe>(*project_, *session_);
     history_ = std::make_unique<HistoryModel>(*project_);
     carets_ = std::make_unique<PageCarets>(*session_);
+    updater_ = std::make_unique<update::Updater>(QStringLiteral(PEERTYPE_VERSION));
+    if (qEnvironmentVariable("PEERTYPE_NETWORK") != QStringLiteral("off"))
+        QTimer::singleShot(0, updater_.get(), &update::Updater::check); // once the window is up
     localMe_ = session::localPerson(keys);
     applySettings();
     connect(settings_.get(), &AppSettings::changed, this, &Workspace::applySettings);

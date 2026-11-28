@@ -39,6 +39,13 @@ target_compile_options(peertype_project PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:${peertype_warning_flags}>)
 
 # Live sessions over p2pdc: this device's identity, peers and the scribe.
+# Updating the AppImage from the project's GitHub releases.
+add_library(peertype_update STATIC update/release.cpp)
+target_include_directories(peertype_update PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(peertype_update PUBLIC Qt6::Core)
+target_compile_options(peertype_update PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:${peertype_warning_flags}>)
+
 add_library(peertype_session STATIC session/identity.cpp session/mesh.cpp session/mesh_config.cpp
     session/mesh_discovery.cpp session/mesh_parts.cpp session/messages.cpp
     session/live_session.cpp session/live_session_view.cpp session/session_codes.cpp
@@ -59,6 +66,7 @@ target_link_libraries(peertype PRIVATE peertype_ui peertype_uiplugin peertype_se
 target_compile_options(peertype PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:${peertype_warning_flags}>)
 set_target_properties(peertype PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+target_compile_definitions(peertype PRIVATE PEERTYPE_VERSION="${PROJECT_VERSION}")
 install(TARGETS peertype RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES "${CMAKE_SOURCE_DIR}/deploy/linux/io.github.brunoloff.PeerType.desktop"
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

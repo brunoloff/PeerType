@@ -9,6 +9,7 @@
 #include "ui/page_carets.hpp"
 #include "ui/page_images.hpp"
 #include "ui/page_model.hpp"
+#include "ui/updater.hpp"
 
 #include <QObject>
 #include <QTimer>
@@ -49,6 +50,9 @@ class Workspace : public QObject {
     Q_PROPERTY(peertype::session::Scribe *scribe READ scribe CONSTANT)
     Q_PROPERTY(peertype::ui::HistoryModel *history READ history CONSTANT)
     Q_PROPERTY(peertype::ui::PageCarets *carets READ carets CONSTANT)
+    // This version, and newer ones from the project's releases (installed in place for an
+    // AppImage).
+    Q_PROPERTY(peertype::update::Updater *updater READ updater CONSTANT)
     Q_PROPERTY(peertype::ui::AppSettings *settings READ settings CONSTANT)
     Q_PROPERTY(QString branch READ branch NOTIFY opened)
     Q_PROPERTY(QString repositoryName READ repositoryName NOTIFY opened)
@@ -88,6 +92,7 @@ class Workspace : public QObject {
     [[nodiscard]] session::Scribe *scribe() { return scribe_.get(); }
     [[nodiscard]] HistoryModel *history() { return history_.get(); }
     [[nodiscard]] PageCarets *carets() { return carets_.get(); }
+    [[nodiscard]] update::Updater *updater() { return updater_.get(); }
     [[nodiscard]] AppSettings *settings() { return settings_.get(); }
     [[nodiscard]] QString branch() const;
     [[nodiscard]] QString repositoryName() const;
@@ -192,6 +197,7 @@ class Workspace : public QObject {
     std::unique_ptr<AppSettings> settings_;
     std::unique_ptr<HistoryModel> history_;
     std::unique_ptr<PageCarets> carets_;
+    std::unique_ptr<update::Updater> updater_;
     std::unique_ptr<typst::Compiler> pastCompiler_; // the preview of a past commit
     QTimer outlineTimer_;
     int outlineRequest_{0};

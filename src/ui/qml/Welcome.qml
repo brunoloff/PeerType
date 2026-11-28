@@ -99,4 +99,12 @@ Rectangle {
             }
         }
     }
+    // The version, and updates.
+    UpdateStatus {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 18
+        width: Math.min(640, parent.width - 64)
+    }
+
 }

@@ -312,6 +312,8 @@ Which tests cover each feature, and the manual checks for the rest: [testing.md]
 | ST-06 | Screenshot mode | `PEERTYPE_SCREENSHOT=file.png` | Saves the window after a delay and quits (for testing) |
 | ST-07 | Start screen | `PEERTYPE_SCREEN` | Opens on a given screen (testing) |
 | ST-08 | Push on quit | Settings | See CM-10 |
+| ST-09 | Version | Welcome screen (bottom), Help → About PeerType | "PeerType 0.1.1" |
+| ST-10 | Updates | Started as an AppImage, with the network on | Checks GitHub's latest release; a newer one shows "Version X is available" with Update: downloads it beside the running one, checks its SHA-256, makes launchers run it, removes the old one, then Restart now. Other builds show Download (the release's page). A damaged download changes nothing |
 
 ## 19. Page-side editing widgets
 

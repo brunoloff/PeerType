@@ -80,6 +80,7 @@ The highlights are below; [the feature list](docs/features.md) has everything, f
 - **Ctrl+K** goes to a heading, label, file or command; the Outline panel shows the document's
   structure, who is in which section and where the errors are.
 - **Settings** (Ctrl+,): your name and email, the editor, autosave and push timings, servers.
+- **Updates.** The AppImage checks for a newer release when it starts; the welcome screen (and Help → About) shows the version and an Update button, which installs the new AppImage beside the old one and points your launcher at it.
 
 To try two people on one computer, give each instance its own data folder and name:
 

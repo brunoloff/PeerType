@@ -7,6 +7,7 @@ PDialog {
     title: "PeerType"
     subtitle: "Write Typst together, peer to peer. Your projects stay plain git repositories."
     cardWidth: 400
+    UpdateStatus { Layout.fillWidth: true }
     UiText {
         Layout.fillWidth: true
         wrapMode: Text.Wrap

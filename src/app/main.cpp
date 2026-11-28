@@ -58,6 +58,7 @@ int main(int argc, char **argv) {
 #endif
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("PeerType"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(PEERTYPE_VERSION));
     QGuiApplication::setOrganizationName(QStringLiteral("PeerType"));
     // The desktop file names the window's app to the desktop (Wayland's app id), which shows
     // its icon; a launcher of another name (the development one) says so.
